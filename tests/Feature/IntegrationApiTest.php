@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 /**
- * Integration API v1 (/api/integration/v1) — see docs/integration-api.md.
+ * Integration API v1 (/api/integration/v1) — docs: GET /developers/integration-api.
  * Runs against the existing database inside a rolled-back transaction.
  */
 class IntegrationApiTest extends TestCase

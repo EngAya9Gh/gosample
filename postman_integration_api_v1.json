@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "GoSample Integration API v1",
-    "description": "See docs/integration-api.md. Set base_url and api_key in the collection variables.",
+    "description": "Docs: https://app-staging-e90e4a20.up.railway.app/developers/integration-api (staging). Set api_key in the collection variables; switch base_url for production.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -27,7 +27,7 @@
   "variable": [
     {
       "key": "base_url",
-      "value": "https://<gosample-host>/api/integration/v1"
+      "value": "https://app-staging-e90e4a20.up.railway.app/api/integration/v1"
     },
     {
       "key": "api_key",

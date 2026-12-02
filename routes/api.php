@@ -140,7 +140,7 @@ Route::prefix('third-party')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| Integration API v1 — external systems (docs/integration-api.md)
+| Integration API v1 — external systems (docs: GET /developers/integration-api)
 |--------------------------------------------------------------------------
 | Auth: X-API-Key header (one key per integration, see `php artisan integration:create`).
 */
