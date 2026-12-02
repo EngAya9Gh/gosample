@@ -69,6 +69,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'api.key' => \App\Http\Middleware\ApiKeyMiddleware::class,
         'client.auth' => \App\Http\Middleware\ClientApiAuth::class,
+        'integration.auth' => \App\Http\Middleware\AuthenticateIntegration::class,
         'force.driver.id' => \App\Http\Middleware\ForceDriverIdMiddleware::class,
     ];
 }

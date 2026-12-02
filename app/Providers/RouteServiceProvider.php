@@ -46,6 +46,13 @@ class RouteServiceProvider extends ServiceProvider
     protected function configureRateLimiting()
     {
         RateLimiter::for('api', function (Request $request) {
+            // Integration API: limited per API key (not per IP), so one external
+            // system cannot starve another sharing an egress IP.
+            if ($request->is('api/integration/*') && $key = $request->header('X-API-Key')) {
+                return Limit::perMinute(config('integration.rate_limit_per_minute', 120))
+                    ->by('integration:' . hash('sha256', $key));
+            }
+
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
     }

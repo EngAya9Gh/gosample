@@ -22,6 +22,10 @@ Route::get('/home', function () {
     return redirect()->route('admin.home');
 });
 
+// Public reference for external systems using /api/integration/v1.
+// Registered before the authenticated catch-all below so it stays public.
+Route::view('/developers/integration-api', 'docs.integration-api')->name('docs.integration-api');
+
 
 Route::middleware(['auth'])->group(function () {
 //    Route::get('/update-cars',[App\Http\Controllers\HomeController::class, 'updateCar']);
