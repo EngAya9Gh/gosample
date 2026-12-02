@@ -45,6 +45,9 @@ class Kernel extends ConsoleKernel
 
         $schedule->command('notifications:cleanup')->weeklyOn(0, '02:30');
 
+        // Integration API: send webhooks whose first attempt failed or was missed.
+        $schedule->command('integration:webhooks:retry')->everyMinute()->withoutOverlapping();
+
         // $schedule->call(function () {
         //     $scheduledTasks = ScheduledTask::where('status', 'enabled')->get();
 

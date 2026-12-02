@@ -3,9 +3,14 @@
 namespace App\Observers;
 
 use App\Models\Task;
+use App\Services\Integration\WebhookService;
 
 class TaskObserver
 {
+    public function __construct(private WebhookService $webhooks)
+    {
+    }
+
     /**
      * Handle the Task "created" event.
      *
@@ -14,7 +19,8 @@ class TaskObserver
      */
     public function created(Task $task)
     {
-        //
+        // Integration API: notify the client's external systems (no-op when none).
+        $this->webhooks->taskCreated($task);
     }
 
     /**
@@ -25,13 +31,8 @@ class TaskObserver
      */
     public function updated(Task $task)
     {
-        //
-
-        // Check if the 'status' attribute has been changed
-        if ($task->isDirty('status')) {
-            // Perform your desired action here
-            // \Log::info("Task is changed ". $task->id);
-        }
+        // Integration API: status changes / driver assignment (no-op when no integration).
+        $this->webhooks->taskUpdated($task);
     }
 
     /**

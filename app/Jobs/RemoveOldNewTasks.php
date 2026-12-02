@@ -39,6 +39,10 @@ class RemoveOldNewTasks implements ShouldQueue
         Task::where('status', 'NEW')
             ->where('created_at', '<', Carbon::today())
             ->whereDoesntHave('samples')
+            // Integration API tasks are often booked days ahead: hide them only
+            // once their pickup day has passed, not the night after creation.
+            ->where(fn ($q) => $q->whereDoesntHave('integrationLink')
+                ->orWhere('pickup_time', '<', Carbon::today()))
             ->update(['is_unused' => 1]);
     }
 }

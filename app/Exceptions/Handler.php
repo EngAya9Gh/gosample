@@ -50,6 +50,14 @@ class Handler extends ExceptionHandler
                 app('sentry')->captureException($e);
             }
         });
+
+        // External systems on /api/integration/* always get the JSON error envelope,
+        // whatever Accept header they send (404s, 429s and 500s included).
+        $this->renderable(function (Throwable $e, $request) {
+            if ($request->is('api/integration/*')) {
+                return IntegrationApiExceptionRenderer::render($e);
+            }
+        });
     }
 
     /**

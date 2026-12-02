@@ -137,3 +137,26 @@ Route::prefix('third-party')->group(function () {
         Route::get('{clientId}/locations', [TasksController::class, 'getLocations']);
     });
 });
+
+/*
+|--------------------------------------------------------------------------
+| Integration API v1 — external systems (docs/integration-api.md)
+|--------------------------------------------------------------------------
+| Auth: X-API-Key header (one key per integration, see `php artisan integration:create`).
+*/
+Route::prefix('integration/v1')
+    ->middleware('integration.auth')
+    ->namespace('App\Http\Controllers\Integration\V1')
+    ->group(function () {
+        Route::get('lookups', 'LookupController@lookups');
+        Route::get('locations', 'LookupController@locations');
+
+        Route::get('tasks', 'TaskController@index');
+        Route::post('tasks', 'TaskController@store');
+        Route::get('tasks/{id}', 'TaskController@show')->whereNumber('id');
+
+        Route::get('samples/{barcode}', 'SampleController@show');
+
+        Route::get('webhook', 'WebhookController@show');
+        Route::post('webhook/test', 'WebhookController@test');
+    });

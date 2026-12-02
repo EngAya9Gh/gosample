@@ -1,0 +1,262 @@
+{
+  "info": {
+    "name": "GoSample Integration API v1",
+    "description": "See docs/integration-api.md. Set base_url and api_key in the collection variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{api_key}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://<gosample-host>/api/integration/v1"
+    },
+    {
+      "key": "api_key",
+      "value": "gsk_..."
+    },
+    {
+      "key": "task_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Reference data",
+      "item": [
+        {
+          "name": "Lookups",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/lookups",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "lookups"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Locations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/locations",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "locations"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Create task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tasks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks"
+              ]
+            },
+            "description": "201 = created, 200 = existing task with the same external_reference.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"external_reference\": \"ORD-2026-000123\",\n  \"from_location_id\": 10,\n  \"to_location_id\": 11,\n  \"task_type\": \"SAMPLE\",\n  \"pickup_time\": \"2026-12-03T09:00:00+03:00\",\n  \"dropoff_time\": \"2026-12-03T11:00:00+03:00\",\n  \"notes\": \"Cold chain: 2-8°C\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const id = pm.response.json()?.data?.id;",
+                  "if (id) pm.collectionVariables.set('task_id', id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks?per_page=25&status=NEW&updated_since=2026-12-01T00:00:00+03:00",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "25"
+                },
+                {
+                  "key": "status",
+                  "value": "NEW",
+                  "disabled": true
+                },
+                {
+                  "key": "updated_since",
+                  "value": "2026-12-01T00:00:00+03:00",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Find by external reference",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks?external_reference=ORD-2026-000123",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "external_reference",
+                  "value": "ORD-2026-000123"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Task details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Samples",
+      "item": [
+        {
+          "name": "Sample by barcode",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/samples/LAB-99812",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "samples",
+                "LAB-99812"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhook",
+      "item": [
+        {
+          "name": "Webhook config",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/webhook",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Send test webhook",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/webhook/test",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "test"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ]
+}

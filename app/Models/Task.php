@@ -172,6 +172,15 @@ class Task extends Model
         return $this->belongsTo(ScheduledTask::class, 'scheduled_task_id');
     }
 
+    /**
+     * Set when the task was created through the Integration API (holds the
+     * caller's external_reference). Null for every other task.
+     */
+    public function integrationLink()
+    {
+        return $this->hasOne(IntegrationTask::class, 'task_id');
+    }
+
 
     public function delayed_tasks_in_freezer($client_id = null)
     {
