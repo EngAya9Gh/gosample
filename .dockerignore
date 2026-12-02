@@ -1,0 +1,26 @@
+.git
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+storage
+.env
+.env.*
+!.env.example
+
+# Not needed at runtime
+/*.xlsx
+frontend-migration-plans
+MTC
+tests
+postman_*.json
+patch_*.js
+fix_on_query*.cjs
+routes.txt
+
+# Debug/test scripts that must not be reachable on a public URL:
+# adminer = full DB admin UI; test-login.php returns a live third-party token; test.php dumps task IDs
+public/adminer-*.php
+public/test.php
+public/test-login.php
